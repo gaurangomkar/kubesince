@@ -1,0 +1,37 @@
+name: New source
+description: Read another system and add it to the timeline
+labels: ["enhancement", "source"]
+body:
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: What product or API this source would read.
+      placeholder: Karpenter NodeClaim
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: API
+      description: The group, version, and resource, or the HTTP endpoint. Link the docs if they are public.
+    validations:
+      required: true
+  - type: dropdown
+    id: timestamp
+    attributes:
+      label: How good is the timestamp?
+      description: Be honest. last-writer means earlier writes by the same actor are gone.
+      options:
+        - exact
+        - last-writer
+        - approximate
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: What one line should look like
+      placeholder: "02:12:41  nodeclaim  checkout-a  created, node ip-10-0-1-5"
+    validations:
+      required: true

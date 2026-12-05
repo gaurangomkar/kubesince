@@ -1,0 +1,30 @@
+name: Bug report
+description: Something in kubesince produced the wrong result or crashed
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, and what you got. Paste the command and the output. Redact anything that is a real value.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `kubesince version`
+      placeholder: kubesince 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: cluster
+    attributes:
+      label: Cluster version
+      description: Output of `kubectl version`, if you have one
