@@ -58,10 +58,20 @@ func category(e model.Event) string {
 }
 
 func confidenceTag(e model.Event) string {
-	if e.Confidence == "" || e.Confidence == model.ConfidenceExact {
+	var tags []string
+	if e.Confidence != "" && e.Confidence != model.ConfidenceExact {
+		tags = append(tags, string(e.Confidence))
+	}
+	for _, r := range e.Rules {
+		switch r {
+		case "rollback", "restart", "after", "grace", "undone":
+			tags = append(tags, r)
+		}
+	}
+	if len(tags) == 0 {
 		return ""
 	}
-	return "  [" + string(e.Confidence) + "]"
+	return "  [" + strings.Join(tags, ", ") + "]"
 }
 
 func paint(text string, score float64, on bool) string {

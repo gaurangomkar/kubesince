@@ -1,0 +1,7 @@
+Target: deployment/shop/checkout    Incident: 2026-12-05 02:14:00 UTC    Window: 2h
+
+Timeline
+ 01:58:33  hpa        checkout          scaled 6 -> 3
+ 02:09:10  configmap  checkout-env      written by argocd-controller (key PAYMENTS_URL)  [last-writer]
+ 02:12:41  rollout    checkout          image app 1.8.2 -> 1.9.0, revision 14
+ 02:13:20  pod        checkout-7c9d-x2  OOMKilled, exit 137, restarts 3

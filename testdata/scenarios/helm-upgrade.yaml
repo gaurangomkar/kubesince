@@ -1,0 +1,105 @@
+name: helm-upgrade
+target: deploy/checkout
+namespace: shop
+at: "2026-12-05T02:14:00Z"
+window: 2h
+after: 15m
+wantTop: "chart checkout-1.4.0"
+forbid:
+  - "SENTINEL_HELM_VALUE"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+  namespace: shop
+  labels:
+    app: checkout
+    meta.helm.sh/release-name: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+          resources:
+            requests:
+              cpu: 500m
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-old
+  namespace: shop
+  creationTimestamp: "2026-12-01T00:00:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: old1
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+          resources:
+            requests:
+              cpu: 100m
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-new
+  namespace: shop
+  creationTimestamp: "2026-12-05T02:04:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: new2
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+          resources:
+            requests:
+              cpu: 500m
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: sh.helm.release.v1.checkout.v4
+  namespace: shop
+  labels:
+    name: checkout
+    owner: helm
+type: helm.sh/release.v1
+data:
+  release: SDRzSUFJSGRFMnNDLzMyT1BRK0NRQXlHLzB0bklNY0ZIVzV6SU5FRVdVUUhGOUpBQ1lTUHUzQ0Z4QkQrdTNjT2JycTF6L1BtYlRlWWNDUlFVTFZVOVhwaENHQ2wyWFo2QXBVRUgyc05WajVpVzIyYzdxWkdnOXJBTXZKaUhhL0pEUHBGdFhNRFdpNi91d0lwNURHTVpTZ09oWkJLSkVxSUoreUJ1NFl6KzVLUkdHdGs5UE9mVHlDT2trZzRnc1k4dmxCR3dzSGQ5YTA0TEdSOUNldWV2THVsZVhISjA2dzhwOW0xZkp5eWUrb1BqemgxRFZuK2xYZ0RXQ3VCR2hBQkFBQT0=

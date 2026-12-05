@@ -1,0 +1,134 @@
+name: revert-loop
+target: deploy/checkout
+namespace: shop
+at: "2026-12-05T12:00:00Z"
+window: 2h
+after: 15m
+minScore: 0
+wantTop: "revision 4"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+  namespace: shop
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.9.0
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-r1
+  namespace: shop
+  creationTimestamp: "2026-12-05T10:10:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: r111
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-r2
+  namespace: shop
+  creationTimestamp: "2026-12-05T10:50:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: r222
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.9.0
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-r3
+  namespace: shop
+  creationTimestamp: "2026-12-05T11:20:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: r333
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-r4
+  namespace: shop
+  creationTimestamp: "2026-12-05T11:55:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: r444
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.9.0

@@ -1,0 +1,9 @@
+Target: deployment/shop/checkout    Incident: 2026-12-05 02:14:00 UTC    Window: 2h
+
+Top suspects
+ 1. 02:04:00  Helm release checkout rev 4 deployed, chart checkout-1.4.0 app 2.0.0   score 0.64  exact
+ 2. 02:04:00  resources app request cpu 100m -> 500m (ReplicaSet checkout-new, revision 4)   score 0.57  exact
+
+Timeline
+ 02:04:00  helm     checkout  release checkout rev 4 deployed, chart checkout-1.4.0 app 2.0.0
+ 02:04:00  rollout  checkout  resources app request cpu 100m -> 500m, revision 4
