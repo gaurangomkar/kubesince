@@ -18,9 +18,9 @@ jobs:
       - name: vet
         run: go vet ./...
       - name: lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: v1.61.0
+          version: v2.15.0
       - name: test
         run: go test -race -count=1 -coverprofile=coverage.out ./...
       - name: build

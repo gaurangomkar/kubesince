@@ -12,7 +12,7 @@ make lint
 
 `make test` runs `go test -race ./...`. `make lint` runs golangci-lint. `make snapshot` runs goreleaser in snapshot mode. `make e2e` needs kind and is the script in `hack/e2e.sh`. `make docs-check` checks that the README sample and the files in `examples/outputs` still match the golden fixture.
 
-Go 1.22. CGO stays off.
+Go 1.27. CGO stays off.
 
 ## Adding a source
 

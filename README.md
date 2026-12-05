@@ -48,7 +48,7 @@ Other tools exist. `kubectl-blame` style tools and `kubectl-snapshot` exist. Kub
 
 ## Install
 
-From source, with Go 1.22 or newer:
+From source, with Go 1.27:
 
 ```
 go install github.com/gaurangomkar/kubesince/cmd/kubesince@latest

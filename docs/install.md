@@ -6,7 +6,7 @@
 go install github.com/gaurangomkar/kubesince/cmd/kubesince@latest
 ```
 
-The module wants Go 1.22.
+The module wants Go 1.27.
 
 ## Release archive
 
