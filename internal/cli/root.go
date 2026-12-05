@@ -198,7 +198,7 @@ func newSources(f *flagSet, stdout, stderr io.Writer) *cobra.Command {
 				cfg.GithubRepo = f.githubRepo
 			}
 			clients, clientErr := kube.New(cfg.Context, cfg.Namespace)
-			env := &source.Env{Clients: clients, GithubRepo: cfg.GithubRepo}
+			env := &source.Env{Clients: clients, GithubRepo: cfg.GithubRepo, GithubToken: githubToken()}
 			if clientErr != nil {
 				env.Clients = nil
 				_, _ = fmt.Fprintf(stderr, "cluster: %s\n\n", kube.Short(clientErr))
