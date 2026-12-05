@@ -61,9 +61,10 @@ func RunWithClients(ctx context.Context, req Request) (Result, error) {
 		return Result{}, exitErr(1, err)
 	}
 	env := &source.Env{
-		Clients:    req.Clients,
-		ShowValues: req.ShowValues,
-		GithubRepo: req.GithubRepo,
+		Clients:     req.Clients,
+		ShowValues:  req.ShowValues,
+		GithubRepo:  req.GithubRepo,
+		GithubToken: githubToken(),
 	}
 	window := model.NewWindow(req.At, req.Config.Window, req.Config.After)
 	var events []model.Event
@@ -160,6 +161,13 @@ func filterScore(events []model.Event, min float64) []model.Event {
 		}
 	}
 	return out
+}
+
+func githubToken() string {
+	if v := os.Getenv("GITHUB_TOKEN"); v != "" {
+		return v
+	}
+	return os.Getenv("GH_TOKEN")
 }
 
 func printWarnings(w io.Writer, notes []string) {

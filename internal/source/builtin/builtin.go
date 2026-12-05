@@ -5,6 +5,7 @@ import (
 	"github.com/gaurangomkar/kubesince/internal/source"
 	"github.com/gaurangomkar/kubesince/internal/source/events"
 	"github.com/gaurangomkar/kubesince/internal/source/fieldmgr"
+	"github.com/gaurangomkar/kubesince/internal/source/github"
 	"github.com/gaurangomkar/kubesince/internal/source/gitops"
 	"github.com/gaurangomkar/kubesince/internal/source/helm"
 	"github.com/gaurangomkar/kubesince/internal/source/scaling"
@@ -20,5 +21,6 @@ func Sources() []source.Source {
 		scaling.New(),
 		helm.New(),
 		gitops.New(),
+		github.New(),
 	}
 }
