@@ -1,0 +1,9 @@
+Target: deployment/shop/checkout    Incident: 2026-12-05 02:14:00 UTC    Window: 2h
+
+Top suspects
+ 1. 02:12:41  image app 1.8.2 -> 1.9.0 (ReplicaSet checkout-7c9d, revision 14)   score 0.96  exact
+ 2. 02:09:10  ConfigMap checkout-env written by argocd-controller (key PAYMENTS_URL)   score 0.43  last-writer
+
+Timeline
+ 02:09:10  configmap  checkout-env  written by argocd-controller (key PAYMENTS_URL)  [last-writer]
+ 02:12:41  rollout    checkout      image app 1.8.2 -> 1.9.0, revision 14
