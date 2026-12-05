@@ -1,0 +1,111 @@
+version: 2
+
+project_name: kubesince
+
+builds:
+  - id: kubesince
+    main: ./cmd/kubesince
+    binary: kubesince
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X github.com/gaurangomkar/kubesince/internal/cli.Version={{ .Version }}
+      - -X github.com/gaurangomkar/kubesince/internal/cli.Commit={{ .Commit }}
+      - -X github.com/gaurangomkar/kubesince/internal/cli.Date={{ .Date }}
+  - id: kubectl-since
+    main: ./cmd/kubesince
+    binary: kubectl-since
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X github.com/gaurangomkar/kubesince/internal/cli.Version={{ .Version }}
+      - -X github.com/gaurangomkar/kubesince/internal/cli.Commit={{ .Commit }}
+      - -X github.com/gaurangomkar/kubesince/internal/cli.Date={{ .Date }}
+
+archives:
+  - id: kubesince
+    builds:
+      - kubesince
+      - kubectl-since
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+    name_template: "kubesince_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: git
+  sort: asc
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\(.+\))?!?:.+$'
+      order: 0
+    - title: Fixes
+      regexp: '^.*?fix(\(.+\))?!?:.+$'
+      order: 1
+    - title: Other
+      order: 999
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+release:
+  github:
+    owner: gaurangomkar
+    name: kubesince
+
+dockers:
+  - image_templates:
+      - "ghcr.io/gaurangomkar/kubesince:{{ .Version }}-amd64"
+    dockerfile: Dockerfile
+    goos: linux
+    goarch: amd64
+    ids:
+      - kubesince
+    use: buildx
+    build_flag_templates:
+      - "--platform=linux/amd64"
+      - "--label=org.opencontainers.image.source=https://github.com/gaurangomkar/kubesince"
+  - image_templates:
+      - "ghcr.io/gaurangomkar/kubesince:{{ .Version }}-arm64"
+    dockerfile: Dockerfile
+    goos: linux
+    goarch: arm64
+    ids:
+      - kubesince
+    use: buildx
+    build_flag_templates:
+      - "--platform=linux/arm64"
+      - "--label=org.opencontainers.image.source=https://github.com/gaurangomkar/kubesince"
+
+docker_manifests:
+  - name_template: "ghcr.io/gaurangomkar/kubesince:{{ .Version }}"
+    image_templates:
+      - "ghcr.io/gaurangomkar/kubesince:{{ .Version }}-amd64"
+      - "ghcr.io/gaurangomkar/kubesince:{{ .Version }}-arm64"
+  - name_template: "ghcr.io/gaurangomkar/kubesince:latest"
+    image_templates:
+      - "ghcr.io/gaurangomkar/kubesince:{{ .Version }}-amd64"
+      - "ghcr.io/gaurangomkar/kubesince:{{ .Version }}-arm64"
