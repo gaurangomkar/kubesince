@@ -1,0 +1,59 @@
+# Template for the kubectl plugin named "since".
+# Goreleaser does not publish this. After a release, open a pull request
+# against krew-index by hand and fill in the tag and the sha256 values.
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: since
+spec:
+  version: {{ .TagName }}
+  homepage: https://github.com/gaurangomkar/kubesince
+  shortDescription: Timeline of what changed around a workload
+  description: |
+    Rebuild the timeline of what changed around a Kubernetes workload before
+    an incident, from the cluster itself, with nothing to install.
+  caveats: |
+    Run it as kubectl since deploy/name -n namespace.
+  platforms:
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/gaurangomkar/kubesince/releases/download/{{ .TagName }}/kubesince_{{ .TagName }}_linux_amd64.tar.gz
+      sha256: "{{ .Sha256LinuxAmd64 }}"
+      bin: kubectl-since
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/gaurangomkar/kubesince/releases/download/{{ .TagName }}/kubesince_{{ .TagName }}_linux_arm64.tar.gz
+      sha256: "{{ .Sha256LinuxArm64 }}"
+      bin: kubectl-since
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/gaurangomkar/kubesince/releases/download/{{ .TagName }}/kubesince_{{ .TagName }}_darwin_amd64.tar.gz
+      sha256: "{{ .Sha256DarwinAmd64 }}"
+      bin: kubectl-since
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/gaurangomkar/kubesince/releases/download/{{ .TagName }}/kubesince_{{ .TagName }}_darwin_arm64.tar.gz
+      sha256: "{{ .Sha256DarwinArm64 }}"
+      bin: kubectl-since
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/gaurangomkar/kubesince/releases/download/{{ .TagName }}/kubesince_{{ .TagName }}_windows_amd64.zip
+      sha256: "{{ .Sha256WindowsAmd64 }}"
+      bin: kubectl-since.exe
+    - selector:
+        matchLabels:
+          os: windows
+          arch: arm64
+      uri: https://github.com/gaurangomkar/kubesince/releases/download/{{ .TagName }}/kubesince_{{ .TagName }}_windows_arm64.zip
+      sha256: "{{ .Sha256WindowsArm64 }}"
+      bin: kubectl-since.exe
