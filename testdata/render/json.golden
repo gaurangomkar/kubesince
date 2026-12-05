@@ -1,0 +1,78 @@
+{
+  "target": {
+    "kind": "Deployment",
+    "namespace": "shop",
+    "name": "checkout"
+  },
+  "incident": "2026-12-05T02:14:00Z",
+  "window": {
+    "start": "2026-12-05T00:14:00Z",
+    "end": "2026-12-05T02:29:00Z",
+    "before": "2h",
+    "after": "15m"
+  },
+  "suspects": [
+    {
+      "time": "2026-12-05T02:12:41Z",
+      "source": "workload",
+      "kind": "image-change",
+      "object": {
+        "kind": "Deployment",
+        "namespace": "shop",
+        "name": "checkout"
+      },
+      "summary": "image app 1.8.2 -\u003e 1.9.0, revision 14",
+      "headline": "image app 1.8.2 -\u003e 1.9.0 (ReplicaSet checkout-7c9d, revision 14)",
+      "confidence": "exact",
+      "relation": "target",
+      "score": 0.9554
+    },
+    {
+      "time": "2026-12-05T02:09:10Z",
+      "source": "fieldmgr",
+      "kind": "config-write",
+      "object": {
+        "kind": "ConfigMap",
+        "namespace": "shop",
+        "name": "checkout-env"
+      },
+      "summary": "written by argocd-controller (key PAYMENTS_URL)",
+      "headline": "ConfigMap checkout-env written by argocd-controller (key PAYMENTS_URL)",
+      "confidence": "last-writer",
+      "relation": "dependency",
+      "score": 0.4331
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-05T02:09:10Z",
+      "source": "fieldmgr",
+      "kind": "config-write",
+      "object": {
+        "kind": "ConfigMap",
+        "namespace": "shop",
+        "name": "checkout-env"
+      },
+      "summary": "written by argocd-controller (key PAYMENTS_URL)",
+      "headline": "ConfigMap checkout-env written by argocd-controller (key PAYMENTS_URL)",
+      "confidence": "last-writer",
+      "relation": "dependency",
+      "score": 0.4331
+    },
+    {
+      "time": "2026-12-05T02:12:41Z",
+      "source": "workload",
+      "kind": "image-change",
+      "object": {
+        "kind": "Deployment",
+        "namespace": "shop",
+        "name": "checkout"
+      },
+      "summary": "image app 1.8.2 -\u003e 1.9.0, revision 14",
+      "headline": "image app 1.8.2 -\u003e 1.9.0 (ReplicaSet checkout-7c9d, revision 14)",
+      "confidence": "exact",
+      "relation": "target",
+      "score": 0.9554
+    }
+  ]
+}
