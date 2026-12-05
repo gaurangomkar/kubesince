@@ -1,0 +1,9 @@
+Target: deployment/shop/checkout    Incident: 2026-12-05 12:00:00 UTC    Window: 2h
+
+Top suspects
+ 1. 11:52:00  ConfigMap checkout-env written by argocd-controller (key PAYMENTS_URL)   score 0.39  last-writer
+ 2. 11:57:00  restarted, exit 1, restarts 4, reason Error (pod checkout-old-x)   score 0.23  exact
+
+Timeline
+ 11:52:00  configmap  checkout-env    written by argocd-controller (key PAYMENTS_URL)  [last-writer]
+ 11:57:00  pod        checkout-old-x  restarted, exit 1, restarts 4, reason Error

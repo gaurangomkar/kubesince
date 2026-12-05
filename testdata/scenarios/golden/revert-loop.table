@@ -1,0 +1,12 @@
+Target: deployment/shop/checkout    Incident: 2026-12-05 12:00:00 UTC    Window: 2h
+
+Top suspects
+ 1. 11:55:00  image app 1.8.2 -> 1.9.0 (ReplicaSet checkout-r4, revision 4)   score 0.25  exact
+ 2. 10:50:00  image app 1.8.2 -> 1.9.0 (ReplicaSet checkout-r2, revision 2)   score 0.09  exact
+ 3. 11:20:00  image app 1.9.0 -> 1.8.2 (ReplicaSet checkout-r3, revision 3)   score 0.07  exact
+
+Timeline
+ 10:10:00  rollout  checkout  created image app:1.8.2, revision 1
+ 10:50:00  rollout  checkout  image app 1.8.2 -> 1.9.0, revision 2
+ 11:20:00  rollout  checkout  image app 1.9.0 -> 1.8.2, revision 3  [rollback]
+ 11:55:00  rollout  checkout  image app 1.8.2 -> 1.9.0, revision 4  [rollback]

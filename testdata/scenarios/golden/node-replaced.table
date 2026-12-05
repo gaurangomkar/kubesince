@@ -1,0 +1,9 @@
+Target: deployment/shop/checkout    Incident: 2026-12-05 12:00:00 UTC    Window: 2h
+
+Top suspects
+ 1. 11:40:00  node node-b joined, pods rescheduled   score 0.18  exact
+ 2. 11:35:00  node node-a cordoned   score 0.15  exact
+
+Timeline
+ 11:35:00  node  node-a  node node-a cordoned
+ 11:40:00  node  node-b  node node-b joined, pods rescheduled

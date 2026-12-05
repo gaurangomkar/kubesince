@@ -1,0 +1,107 @@
+name: hpa-oom
+target: deploy/checkout
+namespace: shop
+at: "2026-12-05T12:00:00Z"
+window: 2h
+after: 15m
+wantTop: "scaled 6 -> 3"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+  namespace: shop
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-old
+  namespace: shop
+  creationTimestamp: "2026-12-01T00:00:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: checkout
+  namespace: shop
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: checkout
+  minReplicas: 2
+  maxReplicas: 10
+status:
+  desiredReplicas: 3
+  currentReplicas: 3
+  lastScaleTime: "2026-12-05T11:56:00Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: checkout-scale
+  namespace: shop
+involvedObject:
+  kind: HorizontalPodAutoscaler
+  name: checkout
+  namespace: shop
+reason: SuccessfulRescale
+message: "New size: 3; old size: 6; reason: cpu below target"
+type: Normal
+lastTimestamp: "2026-12-05T11:56:00Z"
+firstTimestamp: "2026-12-05T11:56:00Z"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: checkout-old-oom
+  namespace: shop
+  labels:
+    app: checkout
+spec:
+  containers:
+    - name: app
+      image: ghcr.io/shop/app:1.8.2
+status:
+  containerStatuses:
+    - name: app
+      restartCount: 2
+      ready: false
+      image: ghcr.io/shop/app:1.8.2
+      lastState:
+        terminated:
+          exitCode: 137
+          reason: OOMKilled
+          finishedAt: "2026-12-05T11:59:40Z"
+          startedAt: "2026-12-05T11:58:00Z"

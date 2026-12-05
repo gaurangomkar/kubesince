@@ -1,0 +1,163 @@
+name: bad-image-rollout
+target: deploy/checkout
+namespace: shop
+at: "2026-12-05T02:14:00Z"
+window: 2h
+after: 15m
+wantTop: "1.8.2 -> 1.9.0"
+forbid:
+  - "https://pay.example/v2"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+  namespace: shop
+  labels:
+    app: checkout
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.9.0
+          envFrom:
+            - configMapRef:
+                name: checkout-env
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-6b8c
+  namespace: shop
+  creationTimestamp: "2026-12-04T18:00:00Z"
+  annotations:
+    deployment.kubernetes.io/revision: "13"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: 6b8c
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.8.2
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: checkout-7c9d
+  namespace: shop
+  creationTimestamp: "2026-12-05T02:12:41Z"
+  annotations:
+    deployment.kubernetes.io/revision: "14"
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: checkout
+      uid: checkout
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        pod-template-hash: 7c9d
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/shop/app:1.9.0
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: checkout-env
+  namespace: shop
+  managedFields:
+    - manager: argocd-controller
+      operation: Update
+      apiVersion: v1
+      time: "2026-12-05T02:09:10Z"
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:data:
+          f:PAYMENTS_URL: {}
+data:
+  PAYMENTS_URL: https://pay.example/v2
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: checkout
+  namespace: shop
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: checkout
+  minReplicas: 3
+  maxReplicas: 10
+status:
+  desiredReplicas: 3
+  currentReplicas: 3
+  lastScaleTime: "2026-12-05T01:58:33Z"
+---
+apiVersion: v1
+kind: Event
+metadata:
+  name: checkout-scale
+  namespace: shop
+involvedObject:
+  apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  name: checkout
+  namespace: shop
+reason: SuccessfulRescale
+message: "New size: 3; old size: 6; reason: All metrics below target"
+type: Normal
+firstTimestamp: "2026-12-05T01:58:33Z"
+lastTimestamp: "2026-12-05T01:58:33Z"
+count: 1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: checkout-7c9d-x2
+  namespace: shop
+  labels:
+    app: checkout
+spec:
+  nodeName: node-a
+  containers:
+    - name: app
+      image: ghcr.io/shop/app:1.9.0
+status:
+  containerStatuses:
+    - name: app
+      restartCount: 3
+      ready: false
+      image: ghcr.io/shop/app:1.9.0
+      lastState:
+        terminated:
+          exitCode: 137
+          reason: OOMKilled
+          startedAt: "2026-12-05T02:12:50Z"
+          finishedAt: "2026-12-05T02:13:20Z"
