@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/gaurangomkar/kubesince/security/advisories/new
+    about: Report a vulnerability in private. Use this for anything that could leak Secret values or write to a cluster.

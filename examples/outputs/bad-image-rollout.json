@@ -1,0 +1,157 @@
+{
+  "target": {
+    "kind": "Deployment",
+    "namespace": "shop",
+    "name": "checkout"
+  },
+  "incident": "2026-12-05T02:14:00Z",
+  "window": {
+    "start": "2026-12-05T00:14:00Z",
+    "end": "2026-12-05T02:29:00Z",
+    "before": "2h",
+    "after": "15m"
+  },
+  "suspects": [
+    {
+      "time": "2026-12-05T02:12:41Z",
+      "source": "workload",
+      "kind": "image-change",
+      "object": {
+        "kind": "Deployment",
+        "namespace": "shop",
+        "name": "checkout"
+      },
+      "summary": "image app 1.8.2 -\u003e 1.9.0, revision 14",
+      "headline": "image app 1.8.2 -\u003e 1.9.0 (ReplicaSet checkout-7c9d, revision 14)",
+      "confidence": "exact",
+      "relation": "target",
+      "score": 0.9554,
+      "details": {
+        "changes": "image",
+        "object": "checkout-7c9d",
+        "prev2_template": "",
+        "prev_revision": "13",
+        "prev_template": "732491cd83c60156",
+        "revision": "14",
+        "template": "ca844f476a5794cf"
+      }
+    },
+    {
+      "time": "2026-12-05T02:09:10Z",
+      "source": "fieldmgr",
+      "kind": "config-write",
+      "object": {
+        "kind": "ConfigMap",
+        "namespace": "shop",
+        "name": "checkout-env"
+      },
+      "summary": "written by argocd-controller (key PAYMENTS_URL)",
+      "headline": "ConfigMap checkout-env written by argocd-controller (key PAYMENTS_URL)",
+      "confidence": "last-writer",
+      "relation": "dependency",
+      "score": 0.4330,
+      "details": {
+        "fields": "data.PAYMENTS_URL",
+        "manager": "argocd-controller"
+      }
+    },
+    {
+      "time": "2026-12-05T02:13:20Z",
+      "source": "events",
+      "kind": "oom",
+      "object": {
+        "kind": "Pod",
+        "namespace": "shop",
+        "name": "checkout-7c9d-x2"
+      },
+      "summary": "OOMKilled, exit 137, restarts 3",
+      "headline": "OOMKilled, exit 137, restarts 3 (pod checkout-7c9d-x2)",
+      "confidence": "exact",
+      "relation": "target",
+      "score": 0.2443,
+      "details": {
+        "container": "app",
+        "reason": "OOMKilled"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-05T01:58:33Z",
+      "source": "scaling",
+      "kind": "scale",
+      "object": {
+        "kind": "HorizontalPodAutoscaler",
+        "namespace": "shop",
+        "name": "checkout"
+      },
+      "summary": "scaled 6 -\u003e 3",
+      "headline": "HPA scaled 6 -\u003e 3",
+      "confidence": "exact",
+      "relation": "dependency",
+      "score": 0.1639
+    },
+    {
+      "time": "2026-12-05T02:09:10Z",
+      "source": "fieldmgr",
+      "kind": "config-write",
+      "object": {
+        "kind": "ConfigMap",
+        "namespace": "shop",
+        "name": "checkout-env"
+      },
+      "summary": "written by argocd-controller (key PAYMENTS_URL)",
+      "headline": "ConfigMap checkout-env written by argocd-controller (key PAYMENTS_URL)",
+      "confidence": "last-writer",
+      "relation": "dependency",
+      "score": 0.4330,
+      "details": {
+        "fields": "data.PAYMENTS_URL",
+        "manager": "argocd-controller"
+      }
+    },
+    {
+      "time": "2026-12-05T02:12:41Z",
+      "source": "workload",
+      "kind": "image-change",
+      "object": {
+        "kind": "Deployment",
+        "namespace": "shop",
+        "name": "checkout"
+      },
+      "summary": "image app 1.8.2 -\u003e 1.9.0, revision 14",
+      "headline": "image app 1.8.2 -\u003e 1.9.0 (ReplicaSet checkout-7c9d, revision 14)",
+      "confidence": "exact",
+      "relation": "target",
+      "score": 0.9554,
+      "details": {
+        "changes": "image",
+        "object": "checkout-7c9d",
+        "prev2_template": "",
+        "prev_revision": "13",
+        "prev_template": "732491cd83c60156",
+        "revision": "14",
+        "template": "ca844f476a5794cf"
+      }
+    },
+    {
+      "time": "2026-12-05T02:13:20Z",
+      "source": "events",
+      "kind": "oom",
+      "object": {
+        "kind": "Pod",
+        "namespace": "shop",
+        "name": "checkout-7c9d-x2"
+      },
+      "summary": "OOMKilled, exit 137, restarts 3",
+      "headline": "OOMKilled, exit 137, restarts 3 (pod checkout-7c9d-x2)",
+      "confidence": "exact",
+      "relation": "target",
+      "score": 0.2443,
+      "details": {
+        "container": "app",
+        "reason": "OOMKilled"
+      }
+    }
+  ]
+}

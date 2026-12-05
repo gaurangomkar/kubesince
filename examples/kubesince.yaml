@@ -1,0 +1,45 @@
+# Every key kubesince reads. The values here are the defaults.
+# Flags override the file. See docs/config.md.
+namespace: ""
+context: ""
+window: 2h
+after: 15m
+grace: 30s
+halfLife: 20m
+collapse: 60s
+minScore: 0.1
+top: 3
+sources: []
+showValues: false
+noColor: false
+output: table
+githubRepo: ""
+rollbackMultiplier: 0.3
+undoneMultiplier: 0.5
+restartWeight: 0.5
+afterWeight: 0.15
+graceMultiplier: 0.5
+weights:
+  scope:
+    target: 1.0
+    dependency: 0.8
+    same-namespace: 0.35
+    cluster: 0.3
+  kind:
+    image-change: 1.0
+    helm-release: 0.9
+    gitops-sync: 0.85
+    config-write: 0.8
+    rollout: 0.8
+    deploy: 0.6
+    merge: 0.6
+    node-change: 0.45
+    scale: 0.35
+    oom: 0.25
+    restart: 0.25
+    eviction: 0.25
+    warning-event: 0.2
+  confidence:
+    exact: 1.0
+    last-writer: 0.8
+    approximate: 0.6
